@@ -1,0 +1,28 @@
+# HaulBook: vendored copy of craft-libs' craft-theme at 9888a585552d872ec94734daf064f96a0a25c41e, patched in through
+# [patch."https://github.com/storytold/craft-libs"] in the workspace Cargo.toml.
+# Only change: the built-in suite theme "ArtCraft" (id craft.artcraft) is renamed "HaulBook"
+# (id craft.haulbook, file themes/haulbook.json), because the ArtCraft brand may not be used
+# in modified versions. Colours are unchanged. Workspace-inherited keys are written out.
+[package]
+autotests = false
+name = "craft-theme"
+description = "The Craft design system's theme model (HaulBook-patched copy: built-in theme renamed)."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/storytold/craft-libs"
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+bitflags = "2"
+craft-tracked = { git = "https://github.com/storytold/craft-libs", rev = "9888a585552d872ec94734daf064f96a0a25c41e" }
+craft-ui-macros = { git = "https://github.com/storytold/craft-libs", rev = "9888a585552d872ec94734daf064f96a0a25c41e" }
+ecolor = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+smallvec = "1"
+log = "0.4"
+serde_json = "1"

@@ -210,3 +210,9 @@ vello_common = { path = "vendor/vello_common" }
 vello_cpu = { path = "vendor/vello_cpu" }
 
 # END port-kit framework patch
+
+# HaulBook: the built-in craft-libs theme named after the upstream brand is renamed (see
+# vendor/craft-theme-patched/Cargo.toml). Only this crate is replaced; the rest of craft-libs
+# still comes from git at the pinned revisions.
+[patch."https://github.com/storytold/craft-libs"]
+craft-theme = { path = "vendor/craft-theme-patched" }

@@ -30,6 +30,14 @@ on top of upstream commit `d1a2e37`.
   scripts may still name the upstream project), `.github/`, internal docs under `docs/`, code
   comments, and upstream library code fetched from storytold/craft-libs.
 
+- **Built-in colour theme renamed** (craft-libs `craft-theme`, vendored): the shared library's suite theme
+  "ArtCraft" (id `craft.artcraft`) is now "HaulBook" (id `craft.haulbook`, `themes/haulbook.json`; same colours),
+  so the upstream brand name no longer shows in Preferences › Appearance. Only that crate is replaced, through
+  `[patch."https://github.com/storytold/craft-libs"] craft-theme = { path = "vendor/craft-theme-patched" }`
+  in `Cargo.toml`; it is a copy of craft-libs `crates/theme` at `9888a585` with the theme file, its id,
+  `SUITE_DEFAULT` and the embedded-file entry renamed, and workspace keys written out. A user's saved choice
+  of the old id falls back to the default (this theme).
+
 ## Files changed (git name-status against upstream)
 
 ```
