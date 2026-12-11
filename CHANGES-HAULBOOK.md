@@ -23,6 +23,7 @@ on top of upstream commit `d1a2e37`.
 - **Icons**: new original HaulBook SVG app icon (`assets/app-icon/pdfcraft.svg`), with every
   PNG/ICO/ICNS in `assets/app-icon/` re-rendered from it (rsvg-convert + Pillow), replacing the
   upstream icon artwork.
+- **Help menu**: only Keyboard shortcuts, Upstream source code (PdfCraft) and About; the update check (which opened PdfCraft's releases page) is removed from the menu.
 - **NOTICE / README**: NOTICE names HaulBook PDF as a modified version of PdfCraft; README rewritten for
   HaulBook (upstream community/brand sections removed, build notes kept).
 - Not changed: packaging scripts other than the app-id rename (installers, metainfo and launcher
@@ -34,6 +35,7 @@ on top of upstream commit `d1a2e37`.
 ```
 M	ATTRIBUTION.md
 M	ATTRIBUTION.toml
+A	CHANGES-HAULBOOK.md
 M	LICENSES.toml
 M	NOTICE
 M	README.md
