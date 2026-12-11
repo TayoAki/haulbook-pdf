@@ -26,7 +26,7 @@ pub struct Link {
 
 /// In the order they are shown. Discord comes first: it is where people get help fastest.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.github", label: "Upstream source code (HaulBook PDF)", url: GITHUB, icon: "code-xml" },
+    Link { command: "help.github", label: "Upstream source code (PdfCraft)", url: GITHUB, icon: "code-xml" },
 ];
 
 pub fn for_command(id: &str) -> Option<&'static Link> {
