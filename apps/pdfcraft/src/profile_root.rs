@@ -5,15 +5,15 @@ use std::path::PathBuf;
 use craft_nightly::AppProfileSpec;
 
 /// The app id of the nightly Flatpak bundle (`packaging/linux/flatpak-bundle.sh`).
-pub const NIGHTLY_FLATPAK_ID: &str = "ai.storyteller.pdfcraft.nightly";
+pub const NIGHTLY_FLATPAK_ID: &str = "com.haulbook.pdf.nightly";
 
 /// The app id eframe derives stable's storage folder from.
-const STABLE_APP_ID: &str = "ai.storyteller.pdfcraft";
+const STABLE_APP_ID: &str = "com.haulbook.pdf";
 
 /// The subfolder autosave and recovery write inside a nightly profile.
 pub const AUTOSAVE: &str = "autosave";
 
-const STABLE_DIR_NAMES: [&str; 3] = ["pdfcraft", "PdfCraft", "PrintCraft"];
+const STABLE_DIR_NAMES: [&str; 3] = ["pdfcraft", "HaulBook PDF", "PrintCraft"];
 const FORBIDDEN_ENV_VARS: [&str; 1] = ["PDFCRAFT_CONFIG_DIR"];
 const PORTABLE_MARKERS: [&str; 3] = ["portable.txt", "PdfCraft.portable", "PdfCraftData"];
 const PROFILE_FOLDERS: [&str; 5] = [AUTOSAVE, "logs", "single-instance", "dictionary", "Digital IDs"];
@@ -22,7 +22,7 @@ const PROFILE_FOLDERS: [&str; 5] = [AUTOSAVE, "logs", "single-instance", "dictio
 pub fn spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: "pdfcraft",
-        display_name: "PdfCraft",
+        display_name: "HaulBook PDF",
         stable_dir_names: &STABLE_DIR_NAMES,
         stable_package_id: STABLE_APP_ID,
         nightly_package_id: NIGHTLY_FLATPAK_ID,
@@ -41,7 +41,7 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
     {
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs_env(key) {
-                roots.push(base.join("ArtCraft").join("PdfCraft"));
+                roots.push(base.join("HaulBook").join("HaulBook PDF"));
             }
         }
     }
@@ -50,18 +50,18 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
     {
         roots.extend(["/usr/bin/pdfcraft", "/usr/local/bin/pdfcraft", "/opt/pdfcraft"].map(PathBuf::from));
         if let Some(home) = non_empty_abs_env("HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.pdfcraft"));
+            roots.push(home.join(".var/app/com.haulbook.pdf"));
         }
     }
 
     #[cfg(target_os = "macos")]
     {
-        roots.push(PathBuf::from("/Applications/PdfCraft.app"));
+        roots.push(PathBuf::from("/Applications/HaulBook PDF.app"));
         if let Some(home) = non_empty_abs_env("HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/ai.storyteller.pdfcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.pdfcraft.savedState"));
-            roots.push(home.join("Applications/PdfCraft.app"));
+            roots.push(library.join("Preferences/com.haulbook.pdf.plist"));
+            roots.push(library.join("Saved Application State/com.haulbook.pdf.savedState"));
+            roots.push(home.join("Applications/HaulBook PDF.app"));
         }
     }
 
@@ -111,9 +111,9 @@ mod tests {
     fn spec_preserves_pdfcraft_isolation_contract() {
         let spec = spec();
         assert_eq!(spec.app_id, "pdfcraft");
-        assert_eq!(spec.display_name, "PdfCraft");
+        assert_eq!(spec.display_name, "HaulBook PDF");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.pdfcraft");
+        assert_eq!(spec.stable_package_id, "com.haulbook.pdf");
         assert_eq!(spec.nightly_package_id, NIGHTLY_FLATPAK_ID);
         assert_eq!(nightly_flatpak_id(spec.app_id), NIGHTLY_FLATPAK_ID);
         assert_eq!(spec.profile_root_env, None);

@@ -27,7 +27,7 @@ fn main() {
                     install_runtime(cc, startup_lang(settings.get().behavior.language.as_deref()))?;
                     let ctx = cc.egui_ctx.clone();
                     let wake = craft::host::Wake::new(move || ctx.request_repaint());
-                    // Files to open: a `?file=` download, the embedding page's `pdfcraft:open`, a drop.
+                    // Files to open: a `?file=` download, the embedding page's `haulbook-pdf:open`, a drop.
                     let (intake, opens) = craft::platform::open::FileIntake::new(wake.clone());
                     // Picks read the browser's files, holding at most `MAX_OPEN_BYTES` until they are taken; saves go
                     // through the browser's save picker or download.
@@ -69,7 +69,7 @@ fn main() {
                             match fetch_bytes(&url).await {
                                 Ok(bytes) => opens.open_bytes(name, Arc::from(bytes)),
                                 Err(e) => {
-                                    eframe::web_sys::console::error_1(&format!("PdfCraft: could not fetch {url}: {e}").into());
+                                    eframe::web_sys::console::error_1(&format!("HaulBook PDF: could not fetch {url}: {e}").into());
                                     // Shown in the app too, not only in the console (#173).
                                     let text = pdfcraft_ui_egui::i18n::fmt(
                                         pdfcraft_ui_egui::i18n::t("Couldn't open {name}: {e}"),
@@ -98,7 +98,7 @@ fn main() {
                         bridge.post_ready();
                     } else if query_param("host").as_deref() == Some("parent") {
                         eframe::web_sys::console::warn_1(
-                            &"PdfCraft: ?host=parent needs a framing page on the same origin; saves download instead".into(),
+                            &"HaulBook PDF: ?host=parent needs a framing page on the same origin; saves download instead".into(),
                         );
                     }
                     // `?control`: `window.pdfcraft`, the page's command API (`api`). Opt-in: the control
@@ -179,20 +179,20 @@ fn app_canvas() -> Option<web_sys::HtmlCanvasElement> {
 
 /// Host modes: how the page embedding PdfCraft passes files in and takes saves back. The messages
 /// and the two transports are `craft-web-host`'s (storytold/craft-libs), the same contract as the
-/// other Craft apps' bridges, with the `pdfcraft:` prefix. This module is PdfCraft's part of it.
+/// other Craft apps' bridges, with the `haulbook-pdf:` prefix (HaulBook; upstream `pdfcraft:`). This module is PdfCraft's part of it.
 ///
 /// - `?host=parent` is the `postMessage` bridge for a same-origin page that embeds PdfCraft in an
 ///   iframe (such as the Nextcloud app). With a parent on another origin there is no bridge: the
 ///   app runs as if unframed and saves download (#2167). `data-host="page"` on the app's canvas
 ///   is for a host that loads the module into its own document, with no iframe: the same messages
 ///   travel as DOM `CustomEvent`s on that canvas. `?host=parent` wins when both are present.
-/// - `pdfcraft:ready` once the app is listening; send files now. PdfCraft reads bytes, so it
+/// - `haulbook-pdf:ready` once the app is listening; send files now. PdfCraft reads bytes, so it
 ///   says `file: false` and a host sends `bytes`.
-/// - `pdfcraft:open` (from the host): `{ name, bytes }` holding a PDF. It opens in a tab, like a
+/// - `haulbook-pdf:open` (from the host): `{ name, bytes }` holding a PDF. It opens in a tab, like a
 ///   `?file=` URL; a file over [`host::MAX_OPEN_BYTES`] is refused before it is copied.
-/// - `pdfcraft:save` (to the host): `{ name, saveAs, bytes }` when the user saves through the
+/// - `haulbook-pdf:save` (to the host): `{ name, saveAs, bytes }` when the user saves through the
 ///   connected bridge. The host stores the file and reports its own errors.
-/// - `pdfcraft:dirty` whenever unsaved work appears or goes away, `pdfcraft:failed` when the app
+/// - `haulbook-pdf:dirty` whenever unsaved work appears or goes away, `haulbook-pdf:failed` when the app
 ///   couldn't start.
 #[cfg(target_arch = "wasm32")]
 mod host {
@@ -202,8 +202,8 @@ mod host {
     use craft::platform::open::IntakeSender;
     use craft_web_host::web::{FileData, Host, Message};
 
-    /// The app id in the host messages (`pdfcraft:ready`).
-    const APP: &str = "pdfcraft";
+    /// The app id in the host messages (`haulbook-pdf:ready`).
+    const APP: &str = "haulbook-pdf"; // HaulBook: renamed from `pdfcraft`
 
     /// The name a file gets when the host sent none (the crate says `document` for a blank name).
     const DEFAULT_NAME: &str = "document.pdf";
@@ -234,7 +234,7 @@ mod host {
             let _ = self.host.post_failed(error, None);
         }
 
-        /// Hear `pdfcraft:open` and hand the file to the app's intake, like a `?file=` download.
+        /// Hear `haulbook-pdf:open` and hand the file to the app's intake, like a `?file=` download.
         pub fn listen(&self, opens: IntakeSender) {
             self.host.listen(move |message| {
                 if let Message::Open { name, data } = message {
@@ -261,19 +261,19 @@ mod host {
         }
     }
 
-    /// The `pdfcraft:open` payload, `{ name, bytes }` where `bytes` holds a PDF: hand it to the
+    /// The `haulbook-pdf:open` payload, `{ name, bytes }` where `bytes` holds a PDF: hand it to the
     /// intake, which wakes the app. The crate has cleaned the name (and cut it to 255
     /// characters); a blank one comes as `document` and becomes `document.pdf`.
     fn queue_open(name: &str, data: &FileData, opens: &IntakeSender) {
         let name = if name == "document" { DEFAULT_NAME } else { name }.to_string();
         let FileData::Bytes(view) = data else {
-            eframe::web_sys::console::warn_1(&format!("PdfCraft: host file {name} came as a File; PdfCraft reads bytes only; not opened").into());
+            eframe::web_sys::console::warn_1(&format!("HaulBook PDF: host file {name} came as a File; HaulBook PDF reads bytes only; not opened").into());
             return;
         };
         // A file from the host is untrusted input: refuse an oversized one before copying it into the app's memory.
         if data.size() > MAX_OPEN_BYTES as f64 {
             eframe::web_sys::console::warn_1(
-                &format!("PdfCraft: host file is {} bytes, over the {} MiB host open limit; not opened", data.size(), MAX_OPEN_BYTES >> 20).into(),
+                &format!("HaulBook PDF: host file is {} bytes, over the {} MiB host open limit; not opened", data.size(), MAX_OPEN_BYTES >> 20).into(),
             );
             return;
         }

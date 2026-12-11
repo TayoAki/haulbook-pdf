@@ -131,7 +131,7 @@ fn header_and_footer_are_drawn_in_display_space_and_wrap_the_original_content() 
     // q-wrapper, original, Q-wrapper, header/footer.
     assert_eq!(s0.len(), 4, "{s0:?}");
     // The close starts on a new line, so a comment the original ends in can't swallow it.
-    assert_eq!((s0[0].as_str(), s0[2].as_str()), ("q %PdfCraft\n", "\nQ %PdfCraft\n"));
+    assert_eq!((s0[0].as_str(), s0[2].as_str()), ("q %HaulBook PDF\n", "\nQ %HaulBook PDF\n"));
     let mark = &s0[3];
     assert!(mark.contains("/PCMark /HeaderFooter") && mark.contains("(Page 1 of 3) Tj") && mark.contains("(Confidential \\(draft\\)) Tj"), "{mark}");
     assert!(mark.contains("1 0 0 1 0 0 cm"), "upright page: identity");
@@ -591,7 +591,7 @@ fn shrink_scales_the_original_content_into_the_band_between_header_and_footer() 
     let s = streams(&doc, 0);
     // q-wrapper, shrink, original, Q-wrapper, header/footer.
     assert_eq!(s.len(), 5, "{s:?}");
-    assert_eq!((s[0].as_str(), s[3].as_str()), ("q %PdfCraft\n", "\nQ %PdfCraft\n"));
+    assert_eq!((s[0].as_str(), s[3].as_str()), ("q %HaulBook PDF\n", "\nQ %HaulBook PDF\n"));
     assert!(s[2].contains("(Hi) Tj"), "the original content follows the shrink: {s:?}");
     let m = first_cm(&s[1]);
     let k = (800.0 - 48.0 - 46.4) / 800.0;
@@ -5080,7 +5080,7 @@ fn paragraphs_are_found_and_rewrapped() {
     assert_eq!(blocks[0].lines, [0, 1, 2]);
     let width = blocks[0].rect[2] - blocks[0].rect[0];
     let next = blocks[1].rect;
-    let long = "PdfCraft rewraps a paragraph to its own width when its text changes, keeping the font, size, colour and line spacing.";
+    let long = "HaulBook PDF rewraps a paragraph to its own width when its text changes, keeping the font, size, colour and line spacing.";
     assert_eq!(text::replace_block(&mut doc, 0, 0, long).unwrap().substituted, None);
     let doc = reopen(&doc);
     let lines = text::text_lines(&doc, 0).unwrap();
@@ -11309,9 +11309,9 @@ fn new_marks_isolate_state_appended_after_old_wrappers() {
     for dirt in ["0.5 0 0 0.5 0 0 cm", "0 0 200 200 re W n", "50 Tz", "5 Tc 20 Tw", "3 Tr", "/Pattern cs"] {
         for tag in ["", "OCR", "Wrap"] {
             let mut doc = isolation_fixture(&[
-                ("Wrap", "q %PdfCraft\n"),
+                ("Wrap", "q %HaulBook PDF\n"),
                 ("", "2 0 0 2 0 0 cm"),
-                ("Wrap", "Q %PdfCraft\n"),
+                ("Wrap", "Q %HaulBook PDF\n"),
                 ("Added", "q /PCProbe Do Q"),
                 (tag, dirt),
             ]);
@@ -11363,7 +11363,7 @@ fn new_marks_wrap_unbalanced_graphics_state_whole_without_changing_it() {
         place_tagged(&mut doc, &page, "Probe", b"q /PCProbe Do Q".to_vec(), false).unwrap();
         let after = streams(&doc, 0);
         assert_eq!(after.len(), 4, "{data}: {after:?}");
-        assert_eq!((after[0].as_str(), after[1].as_str()), ("q %PdfCraft\n", data), "{data}");
+        assert_eq!((after[0].as_str(), after[1].as_str()), ("q %HaulBook PDF\n", data), "{data}");
         // A `q` the content leaves open is closed after it, so the mark starts clean. A stray
         // `Q` pops the wrapper itself: nothing placed after it can undo that.
         let probe = probe_states_lenient(&doc);
@@ -11402,9 +11402,9 @@ fn new_marks_preserve_cross_stream_operands_and_q_pairs() {
 #[test]
 fn removing_marks_keeps_wrappers_needed_by_later_external_content() {
     let mut doc = isolation_fixture(&[
-        ("Wrap", "q %PdfCraft\n"),
+        ("Wrap", "q %HaulBook PDF\n"),
         ("", "2 0 0 2 0 0 cm"),
-        ("Wrap", "Q %PdfCraft\n"),
+        ("Wrap", "Q %HaulBook PDF\n"),
         ("HeaderFooter", "q /PCProbe Do Q"),
         ("", "/PCProbe Do"),
     ]);
@@ -11420,7 +11420,7 @@ fn new_marks_wrap_unfinished_text_paths_and_operands_whole() {
         let page = page_list(&doc).remove(0);
         place_tagged(&mut doc, &page, "Probe", b"q /PCProbe Do Q".to_vec(), false).unwrap();
         // The behind-mark stays outside the wrapper and the content itself is untouched.
-        assert_eq!(streams(&doc, 0), ["q Q", "q %PdfCraft\n", data, "\nQ %PdfCraft\n", "q /PCProbe Do Q"], "{data}");
+        assert_eq!(streams(&doc, 0), ["q Q", "q %HaulBook PDF\n", data, "\nQ %HaulBook PDF\n", "q /PCProbe Do Q"], "{data}");
     }
 }
 
@@ -11451,11 +11451,11 @@ fn removing_marks_does_not_strip_arbitrary_wrap_tagged_content() {
 #[test]
 fn removing_marks_strips_nested_trailing_wrapper_pairs() {
     let mut doc = isolation_fixture(&[
-        ("Wrap", "q %PdfCraft\n"),
-        ("Wrap", "q %PdfCraft\n"),
+        ("Wrap", "q %HaulBook PDF\n"),
+        ("Wrap", "q %HaulBook PDF\n"),
         ("", "2 0 0 2 0 0 cm"),
-        ("Wrap", "Q %PdfCraft\n"),
-        ("Wrap", "Q %PdfCraft\n"),
+        ("Wrap", "Q %HaulBook PDF\n"),
+        ("Wrap", "Q %HaulBook PDF\n"),
         ("HeaderFooter", "q Q"),
     ]);
     assert_eq!(remove_marks(&mut doc, &[0], MarkKind::HeaderFooter).unwrap(), 1);
@@ -15819,7 +15819,7 @@ fn remove_crop_reports_a_recorded_crop_it_cannot_strip() {
     assert!(images::page_images(&doc, 0).unwrap()[0].has_editor_crop());
     let before = page_content_bytes(&doc, 0);
     let err = remove_crop(&mut doc, 0, 0).unwrap_err().to_string();
-    assert!(err.contains("cannot be safely removed") && !err.contains("has no PdfCraft crop"), "{err}");
+    assert!(err.contains("cannot be safely removed") && !err.contains("has no HaulBook PDF crop"), "{err}");
     assert_eq!(page_content_bytes(&doc, 0), before);
 }
 

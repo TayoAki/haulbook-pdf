@@ -1,11 +1,15 @@
+HaulBook PDF
+HaulBook PDF is a modified version of PdfCraft by the ArtCraft team and contributors
+(https://github.com/storytold/pdfcraft). The changes are listed in CHANGES-HAULBOOK.md.
+
 PdfCraft
 Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not covered by
+the license above. As their brand license requires for modified versions, HaulBook PDF does not
+include them; it is not an ArtCraft product and is not endorsed by the ArtCraft Team.
 
 Third-party material
 

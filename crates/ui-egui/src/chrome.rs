@@ -118,11 +118,12 @@ fn title_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     let out = TitleBar::new()
         .trailing(|ui, _| {
             // One click to the community, from anywhere in the app (hidden in embedded mode, #2490).
-            if !embedded {
+            // HaulBook: the upstream community button is removed.
+            if false && !embedded {
                 Button::command("help.discord")
                     .label("Discord")
                     .icon(IconId::new("messages-square"))
-                    .tooltip(tl!("Join the ArtCraft Discord"))
+                    .tooltip(tl!("Community"))
                     .show(ui);
             }
             IconButton::command(IconId::new("circle-help"), "help.shortcuts").show(ui);

@@ -37,12 +37,12 @@ use pdfcraft_render::{PageRenderer, RenderConfig, RenderRequest, RequestKind, in
 macro_rules! mcp_usage {
     () => {
         "\
-pdfcraft-cli mcp    [--root DIR] [--compact] [--automation-read-root DIR] [--automation-write-root DIR]
+haulbook-pdf-cli mcp    [--root DIR] [--compact] [--automation-read-root DIR] [--automation-write-root DIR]
                     [--headless] [--when-closed launch|headless|error]
                                                            MCP server on stdin/stdout (opt-in)
-                                                           while agents may use PdfCraft (Preferences › AI Integrations ›
+                                                           while agents may use HaulBook PDF (Preferences › AI Integrations ›
                                                            Let AI agents use this window; with the suite's AI-MCP flag,
-                                                           ArtCraft Launcher › Settings › AI agents), the ui_* tools drive
+                                                           the HaulBook launcher › Settings › AI agents), the ui_* tools drive
                                                            the open window, found without a port or token; --headless never
                                                            looks for it; --when-closed overrides what a closed app does
                                                            (Preferences › AI Integrations)
@@ -79,31 +79,31 @@ use ui::ui;
 /// The full usage, printed by `--help` (also after a command, e.g. `render --help`).
 const USAGE: &str = concat!(
     "\
-pdfcraft-cli info   <file.pdf> [--password PW]            document summary as JSON
+haulbook-pdf-cli info   <file.pdf> [--password PW]            document summary as JSON
                                                           (includes any declared PDF/A or PDF/UA level)
-pdfcraft-cli render <file.pdf> --page N [--dpi 96] --out x.png   (.png, .jpg, .tif or .pam)
-pdfcraft-cli text   <file.pdf> [--page N]                  extracted text (pages separated by form feeds)
-pdfcraft-cli edit   <in.pdf> --out out.pdf [--rotate 1,3:90] [--delete 2,4] [--move 5:1]
+haulbook-pdf-cli render <file.pdf> --page N [--dpi 96] --out x.png   (.png, .jpg, .tif or .pam)
+haulbook-pdf-cli text   <file.pdf> [--page N]                  extracted text (pages separated by form feeds)
+haulbook-pdf-cli edit   <in.pdf> --out out.pdf [--rotate 1,3:90] [--delete 2,4] [--move 5:1]
                       [--insert-blank 1] [--title T] [--author A] [--full]
                       (options run in order; page numbers refer to the document after the earlier options)
-pdfcraft-cli combine <a.pdf> <b.pdf> … --out combined.pdf
-pdfcraft-cli extract <in.pdf> --pages 1,3,5-8 --out out.pdf    (pages and ranges, in the order given)
-pdfcraft-cli split   <in.pdf> (--every N | --before 3,7) [--out-dir DIR]
-pdfcraft-cli check  <files or dirs…> [--timeout 20] [--dpi 36] [--json out.json]
-pdfcraft-cli audit  <file.pdf> [--password PW]            find faux redactions (fails when found)
-pdfcraft-cli batch <files or dirs...> --steps convert,ocr,optimize --out-dir DIR
+haulbook-pdf-cli combine <a.pdf> <b.pdf> … --out combined.pdf
+haulbook-pdf-cli extract <in.pdf> --pages 1,3,5-8 --out out.pdf    (pages and ranges, in the order given)
+haulbook-pdf-cli split   <in.pdf> (--every N | --before 3,7) [--out-dir DIR]
+haulbook-pdf-cli check  <files or dirs…> [--timeout 20] [--dpi 36] [--json out.json]
+haulbook-pdf-cli audit  <file.pdf> [--password PW]            find faux redactions (fails when found)
+haulbook-pdf-cli batch <files or dirs...> --steps convert,ocr,optimize --out-dir DIR
                       [--recursive] [--root DIR] [--stop-on-error]
                       [--ppi 150] [--quality 60] [--dpi 300] [--language en] [--ocr-all-pages] [--log FILE] [--dry-run]
-pdfcraft-cli tools                                       automation tools and their JSON Schemas
-pdfcraft-cli run    <tool> [key=value …] [--root DIR] [--out image.png]
-pdfcraft-cli run    --script steps.json [--root DIR] [--report]
+haulbook-pdf-cli tools                                       automation tools and their JSON Schemas
+haulbook-pdf-cli run    <tool> [key=value …] [--root DIR] [--out image.png]
+haulbook-pdf-cli run    --script steps.json [--root DIR] [--report]
                       [{\"tool\": \"doc_open\", \"args\": {…}}, …]; --report prints one JSON document for the run
 ",
     mcp_usage!(),
     "\
-pdfcraft-cli ui     --control PORT (--control-token-file FILE | --control-token TOKEN) <method> [key=value …] [--out shot.png]
+haulbook-pdf-cli ui     --control PORT (--control-token-file FILE | --control-token TOKEN) <method> [key=value …] [--out shot.png]
                                                            drive a running app started with --control PORT
-help and feedback: https://discord.gg/artcraft"
+based on PdfCraft by the ArtCraft team (MIT OR Apache-2.0): https://github.com/storytold/pdfcraft"
 );
 
 fn main() -> ExitCode {
@@ -125,7 +125,7 @@ fn main() -> ExitCode {
             Err(bad) => {
                 let _ = writeln!(
                     std::io::stderr().lock(),
-                    "pdfcraft-cli: `{}` is not valid UTF-8, so it cannot be used as an argument",
+                    "haulbook-pdf-cli: `{}` is not valid UTF-8, so it cannot be used as an argument",
                     bad.to_string_lossy()
                 );
                 return ExitCode::FAILURE;
@@ -159,13 +159,13 @@ fn main() -> ExitCode {
         #[cfg(not(feature = "mcp"))]
         Some("mcp") => Err("mcp: this build leaves out the MCP server (built without the `mcp` feature)".into()),
         Some("--version") => version(),
-        Some(other) => Err(format!("unknown command '{other}'; see pdfcraft-cli --help").into()),
+        Some(other) => Err(format!("unknown command '{other}'; see haulbook-pdf-cli --help").into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(CliError::Stdout(e)) if e.kind() == std::io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
         Err(e) => {
-            let _ = writeln!(std::io::stderr().lock(), "pdfcraft-cli: {e}");
+            let _ = writeln!(std::io::stderr().lock(), "haulbook-pdf-cli: {e}");
             ExitCode::FAILURE
         }
     }
@@ -205,9 +205,8 @@ fn stdout_line(line: std::fmt::Arguments<'_>) -> Result<(), CliError> {
 }
 
 fn version() -> Result<(), CliError> {
-    stdout_line(format_args!("pdfcraft-cli {}", pdfcraft_engine::build_info::version()))?;
-    stdout_line(format_args!("Discord: {}  (help and feedback)", pdfcraft_engine::links::DISCORD))?;
-    stdout_line(format_args!("Web:     {}", pdfcraft_engine::links::APP_PAGE))?;
-    stdout_line(format_args!("Source:  {}", pdfcraft_engine::links::GITHUB))?;
+    stdout_line(format_args!("haulbook-pdf-cli {}", pdfcraft_engine::build_info::version()))?;
+    stdout_line(format_args!("Based on PdfCraft by the ArtCraft team (MIT OR Apache-2.0)"))?;
+    stdout_line(format_args!("Upstream source: {}", pdfcraft_engine::links::GITHUB))?;
     Ok(())
 }

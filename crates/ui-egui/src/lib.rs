@@ -13,13 +13,13 @@
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.pdfcraft.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.haulbook.pdf.png")),
     accent: Some([0xb7, 0x02, 0x28]),
     ..craft::update::suite::PDFCRAFT
 };
 
 /// PdfCraft as the framework's services know it (the host, About, recovery).
-pub const APP_INFO: craft::host::AppInfo = craft::host::AppInfo { id: "pdfcraft", name: "PdfCraft", version: env!("CARGO_PKG_VERSION") };
+pub const APP_INFO: craft::host::AppInfo = craft::host::AppInfo { id: "pdfcraft", name: "HaulBook PDF", version: env!("CARGO_PKG_VERSION") };
 
 /// Translate an English UI string into the current language (see [`i18n`]).
 macro_rules! tl {
@@ -739,7 +739,7 @@ pub struct PdfCraftApp {
     /// Changes whenever what injected input aims at changes, so the control channel withdraws
     /// input aimed at what was there before.
     pub(crate) control_epoch: u64,
-    /// Agents in the open window, while the ArtCraft Launcher's switch may let them in.
+    /// Agents in the open window, while the the HaulBook launcher's switch may let them in.
     #[cfg(not(target_arch = "wasm32"))]
     agents: Option<Box<agents::Agents>>,
     /// The agent folders the agents link's requests run with (`None`: the control channel is the

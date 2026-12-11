@@ -1,4 +1,4 @@
-//! Agents in the open window: the ArtCraft Launcher's switch starts and stops the window's control
+//! Agents in the open window: the the HaulBook launcher's switch starts and stops the window's control
 //! server for agents, and an agent's requests reach only the agent folders.
 
 use std::path::{Path, PathBuf};
@@ -58,7 +58,7 @@ fn window(dir: &Path, folder: &Path, switch: Arc<AtomicBool>) -> Harness<'static
         settings.read_root = folder.to_string_lossy().into_owned();
         settings.write_root = folder.to_string_lossy().into_owned();
         let save = Box::new(|_: &pdfcraft_ui_egui::agents::AgentPrefs| Ok(()));
-        app.with_agents(Agents::new(dir, "PdfCraft test".into(), switch, settings, save, prefix_guards()));
+        app.with_agents(Agents::new(dir, "HaulBook PDF test".into(), switch, settings, save, prefix_guards()));
         app
     })
 }

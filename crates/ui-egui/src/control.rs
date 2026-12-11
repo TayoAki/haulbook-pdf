@@ -1,7 +1,7 @@
 //! The UI control channel: lets an agent see and drive the running app.
 //!
 //! **Opt-in only.** Nothing here runs unless the app is started with `--control <file>`, the
-//! ArtCraft Launcher's AI agents switch lets agents into the window ([`crate::agents`], whose
+//! the HaulBook launcher's AI agents switch lets agents into the window ([`crate::agents`], whose
 //! requests run held to the agent folders), or a test attaches a [`ControlChannel`]. The transport
 //! is the framework's `server::listen`: loopback only, and every connection must first prove it
 //! holds the token.

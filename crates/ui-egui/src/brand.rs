@@ -5,9 +5,10 @@
 use craft::ui::contract::Show as _;
 use craft::ui::display::{Picture, PictureSize};
 
-const MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.svg");
+// HaulBook: the HaulBook PDF app icon replaces the ArtCraft mark.
+const MARK: &[u8] = include_bytes!("../../../assets/app-icon/pdfcraft.svg");
 
 /// The square ArtCraft mark at `size`.
 pub(crate) fn mark(ui: &mut egui::Ui, size: PictureSize) {
-    let _ = Picture::svg("ArtCraft".to_string(), MARK).extent(size).show(ui);
+    let _ = Picture::svg("HaulBook PDF".to_string(), MARK).extent(size).show(ui);
 }

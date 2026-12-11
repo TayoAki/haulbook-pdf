@@ -26,7 +26,7 @@ pub struct AgentPrefs {
     pub settings: AgentSettings,
     /// Without the suite's `AI-MCP` flag, agents may use the open window: it serves its control
     /// channel on loopback and `pdfcraft-cli mcp` finds it (off by default; Allow Agent Control off
-    /// still refuses them). With the flag the ArtCraft Launcher's switch decides instead. Only a
+    /// still refuses them). With the flag the the HaulBook launcher's switch decides instead. Only a
     /// saved `connectAgents` of `true` turns it on: a file without it reads as off, whatever
     /// Control Port it saved.
     pub connect_agents: bool,

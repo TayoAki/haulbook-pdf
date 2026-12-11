@@ -262,7 +262,7 @@ pub struct PdfCraftSettings {
 
 impl Settings for PdfCraftSettings {
     const APP_ID: &'static str = "pdfcraft";
-    const FOLDER_NAME: &'static str = "PdfCraft";
+    const FOLDER_NAME: &'static str = "HaulBook PDF";
     const SCHEMA_VERSION: u32 = 1;
     const PORTABLE_MARKERS: &'static [&'static str] = &["portable.txt", "PdfCraft.portable"];
     const PORTABLE_DIR: &'static str = "PdfCraftData";
@@ -374,7 +374,7 @@ fn legacy_folders(resolved: &craft::settings::Resolved) -> Vec<PathBuf> {
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")));
         folders.extend(config.map(|c| c.join("pdfcraft")));
     }
-    folders.extend(eframe::storage_dir("PdfCraft"));
+    folders.extend(eframe::storage_dir("HaulBook PDF"));
     folders.extend(eframe::storage_dir("PrintCraft"));
     folders
 }

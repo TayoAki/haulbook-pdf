@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- HaulBook PDF app icon: original artwork for HaulBook (document page over a red tile). -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#dc2626"/>
+  <path d="M136 72h176l84 84v268a24 24 0 0 1-24 24H136a24 24 0 0 1-24-24V96a24 24 0 0 1 24-24z" fill="#ffffff"/>
+  <path d="M312 72v60a24 24 0 0 0 24 24h60z" fill="#fecaca"/>
+  <rect x="152" y="176" width="136" height="20" rx="10" fill="#1f2a37"/>
+  <rect x="152" y="220" width="208" height="16" rx="8" fill="#94a3b8"/>
+  <rect x="152" y="256" width="208" height="16" rx="8" fill="#94a3b8"/>
+  <rect x="152" y="292" width="160" height="16" rx="8" fill="#94a3b8"/>
+  <rect x="152" y="336" width="208" height="68" rx="12" fill="#dc2626"/>
+  <rect x="176" y="362" width="160" height="16" rx="8" fill="#ffffff"/>
+</svg>
