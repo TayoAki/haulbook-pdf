@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const s3 = new S3Client({
   endpoint: Bun.env.S3_ENDPOINT, bucket: Bun.env.S3_BUCKET, region: Bun.env.S3_REGION || 'auto',
-  accessKeyId: Bun.env.S3_ACCESS_KEY_ID, secretAccessKey: Bun.env.S3_SECRET_ACCESS_KEY, virtualHostedStyle: true,
+  accessKeyId: Bun.env.S3_ACCESS_KEY_ID, secretAccessKey: Bun.env.S3_SECRET_ACCESS_KEY,
 });
 const sums = Object.fromEntries(readFileSync('files/SHA256SUMS', 'utf8').trim().split('\n').map((l) => l.split(/\s+/).reverse()));
 for (const name of readdirSync('files')) {
