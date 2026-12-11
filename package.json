@@ -1,0 +1,1 @@
+{ "name": "haulbook-editors-upload", "private": true, "scripts": { "start": "bun upload.ts" } }
